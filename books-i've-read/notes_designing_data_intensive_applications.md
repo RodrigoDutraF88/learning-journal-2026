@@ -1,15 +1,13 @@
-# Designing Data-Intensive Applications
-
+#Designing Data-Intensive Applications REVIEW
 So I'll put here some notes that I took while reading designing data intensive applications.
 
-RELIABILITY:
- the system should continue to work correctly. Does what is expected even when things go wrong, prevent faults, AWS ritual machines sometimes crash without warning because they prioritize flexibility over a single machine reliability.
+RELIABILITY: the system should continue to work correctly. Does what is expected even when things go wrong, prevent faults, AWS ritual machines sometimes crash without warning because they prioritize flexibility over a single machine reliability.
 
 FAULT TOLERANCE: is a system’s ability to continue operating correctly even when some of its components fail.
 
 Three types of faults hardware faults softer errors human errors.
 
- Response time for the client sees 
+ Response time for the client sees
 
 Legacy is the duration that I request is waiting to be handled.response time varies a lot.
 
@@ -217,3 +215,57 @@ REPLICATION X PARTITIONING
 kinda self explanning
 
 REPLICATION: Leader-based replication. Leader and follower dinamic, followers are read-only from the client’s point of view
+
+Serializability
+Serializability is an isolation property of transactions, where every transaction
+may read and write multiple objects (rows, documents, records
+Linearizability
+Linearizability is a recency guarantee on reads and writes of a register (an indi‐
+vidual object). It doesn’t group operations together into transactions, so it does
+not prevent problems such as write skew
+
+Consensus
+
+Nodes need to agree on leader
+
+Atomicity prevents failed transactions from littering the database with half finished results and half updated
+
+Two phase commit
+
+PC2 is an algorithm fro achiving atomic transaction commit across multiple nodes, to ensure that all nodes commit or all nodes abort
+
+PC2 adds a new component: a coordinator
+
+sends a “prepare yourselfs” request to all nodes to know if they can commit, then if all reply yes, the commits takes place
+
+if they voted yes, it cannot refuse a commit, the coordinator decision is irrevocable
+
+ X/Open XA is a standard for implementing two-phase commit across heterogeneous technologies
+
+Derived data
+
+wsystems that store and proces data can be distribuited into two categories
+
+Systems of record, holds the authorative version of your data, the source of the truth
+
+Derived data systems, taking data from somewhere and processing it in some way. Classical exempla is cache
+
+Bath Processing
+
+A system cannot be successful if it is too strongly influenced by a single person. Once the
+initial design is complete and fairly robust, the real test begins as people with many different
+viewpoints undertake their own experiments.
+
+3 diffeent type of systems
+
+Services(online systems): waits for a request form a client to arrive, and try to handle and answer as quiqckly as possible. recives 
+
+Batch processing systems(offline systems) , they take a large amount of data , run a job to process it, and produces some output data. takes a while
+
+Stream processing systens( near-real-time-systes)somewhere between online and ofline/batch processing. like batch, consumes input and produces output. operates shortly after if ever happened.
+
+Mapreduce: breaks large jobs into smaller tasks that run concurrently across cluster nodes, handling fault tolerance and data distribution automatically
+
+The Map function separates the data into key, value pairs, while the reduce part is focusing in reducing the amount of jobs
+
+The **Unix philosophy** is **a set of software design principles originated by Ken Thompson and Bell Labs engineers that favors building small, simple, modular programs that do one thing well and work together**
